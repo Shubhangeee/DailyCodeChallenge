@@ -1,0 +1,30 @@
+#include <vector>
+#include <optional>
+
+class Solution {
+public:
+    int thirdMax(std::vector<int>& nums) {
+        std::optional<int> first, second, third;
+
+        for (int x : nums) {
+            if ((first && x == *first) ||
+                (second && x == *second) ||
+                (third && x == *third)) {
+                continue;
+            }
+
+            if (!first || x > *first) {
+                third = second;
+                second = first;
+                first = x;
+            } else if (!second || x > *second) {
+                third = second;
+                second = x;
+            } else if (!third || x > *third) {
+                third = x;
+            }
+        }
+
+        return third ? *third : *first;
+    }
+};
